@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Manager Pro</title>
+    <!-- Modern Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Abstract background elements -->
+    <div class="bg-shape shape-1"></div>
+    <div class="bg-shape shape-2"></div>
+    <div class="bg-shape shape-3"></div>
+
+    <div class="app-container glass-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-layer-group"></i>
+                </div>
+                <h2>Libry<span>.</span></h2>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-target="dashboard">
+                    <i class="fa-solid fa-chart-pie"></i> 
+                    <span>Overview</span>
+                </a>
+                <a href="#" class="nav-item" data-target="inventory">
+                    <i class="fa-solid fa-book"></i> 
+                    <span>Books Stack</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <img src="https://ui-avatars.com/api/?name=Librarian&background=8b5cf6&color=fff" alt="User" class="avatar">
+                    <div class="user-info">
+                        <strong>Admin User</strong>
+                        <span>Head Librarian</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-titles">
+                    <h1 id="page-title">Dashboard Overview</h1>
+                    <p class="subtitle" id="page-subtitle">Welcome back, here's what's happening today.</p>
+                </div>
+                <div class="header-actions">
+                    <div class="search-box glass-panel">
+                        <i class="fa-solid fa-search"></i>
+                        <input type="text" id="global-search" placeholder="Search by Title or ISBN...">
+                    </div>
+                    <button class="btn btn-icon glass-panel" title="Notifications">
+                        <i class="fa-solid fa-bell"></i>
+                    </button>
+                </div>
+            </header>
+            
+            <div class="content-wrapper">
+                <!-- ================= DASHBOARD SECTION ================= -->
+                <section id="dashboard" class="page-section active">
+                    <div class="stats-grid">
+                        <div class="stat-card glass-panel gradient-border">
+                            <div class="stat-icon purple-glow">
+                                <i class="fa-solid fa-books"></i>
+                            </div>
+                            <div class="stat-info">
+                                <p>Total Books</p>
+                                <h3 id="stat-total">0</h3>
+                            </div>
+                        </div>
+                        <div class="stat-card glass-panel gradient-border">
+                            <div class="stat-icon green-glow">
+                                <i class="fa-solid fa-check-circle"></i>
+                            </div>
+                            <div class="stat-info">
+                                <p>Available Now</p>
+                                <h3 id="stat-available">0</h3>
+                            </div>
+                        </div>
+                        <div class="stat-card glass-panel gradient-border">
+                            <div class="stat-icon orange-glow">
+                                <i class="fa-solid fa-book-open-reader"></i>
+                            </div>
+                            <div class="stat-info">
+                                <p>Currently Issued</p>
+                                <h3 id="stat-issued">0</h3>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-bottom">
+                        <div class="recent-section glass-panel">
+                            <div class="section-header">
+                                <h2>Recently Added</h2>
+                                <button class="btn btn-text" onclick="switchTab('inventory')">View All</button>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="modern-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Title & Author</th>
+                                            <th>ISBN</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="recent-books-list">
+                                        <!-- Populated via JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ================= INVENTORY SECTION ================= -->
+                <section id="inventory" class="page-section">
+                    <div class="action-bar wrap-flex">
+                        <button class="btn btn-primary" id="btn-add-book">
+                            <i class="fa-solid fa-plus"></i> Add New Book
+                        </button>
+                        <div class="filter-group">
+                            <button class="filter-btn active" data-filter="all">All</button>
+                            <button class="filter-btn" data-filter="Available">Available</button>
+                            <button class="filter-btn" data-filter="Issued">Issued</button>
+                        </div>
+                    </div>
+
+                    <div class="inventory-container glass-panel mt">
+                        <div class="table-responsive">
+                            <table class="modern-table full-table">
+                                <thead>
+                                    <tr>
+                                        <th>Book Info</th>
+                                        <th>ISBN Code</th>
+                                        <th>Status</th>
+                                        <th class="text-right">Quick Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="inventory-list">
+                                    <!-- Populated via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                        <div id="empty-state" class="empty-state" style="display: none;">
+                            <i class="fa-solid fa-folder-open empty-icon"></i>
+                            <h3>No books found</h3>
+                            <p>Try adjusting your search or add a new book to the library.</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal-overlay" id="add-book-modal">
+        <div class="modal-content glass-panel gradient-border">
+            <div class="modal-header">
+                <h2>Add Book to Stack</h2>
+                <button class="btn-icon close-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="add-book-form">
+                <div class="form-group">
+                    <label>Book Title</label>
+                    <input type="text" id="book-title" class="modern-input" placeholder="e.g. The Pragmatic Programmer" required>
+                </div>
+                <div class="form-group">
+                    <label>Author Name</label>
+                    <input type="text" id="book-author" class="modern-input" placeholder="e.g. Andrew Hunt" required>
+                </div>
+                <div class="form-group">
+                    <label>ISBN Number</label>
+                    <input type="text" id="book-isbn" class="modern-input" placeholder="e.g. 978-0135957059" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary close-modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Book</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
